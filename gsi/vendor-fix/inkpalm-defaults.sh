@@ -82,3 +82,12 @@ if [ ! -f $M/defaults-v5 ]; then
     setprop persist.logd.logpersistd logcatd
     touch $M/defaults-v5
 fi
+
+# v6: volume keys keep their meaning in every orientation. LineageOS swaps them when the display is
+# rotated (meant for phone volume); on this reader they turn pages, and the swap made volume-down go
+# back a page in KOReader once Android (not KOReader) rotated to landscape (2026-11-15).
+if [ ! -f $M/defaults-v6 ]; then
+    content insert --uri content://lineagesettings/system \
+        --bind name:s:swap_volume_keys_on_rotation --bind value:s:0
+    touch $M/defaults-v6
+fi

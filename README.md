@@ -113,6 +113,8 @@ Known limits and open items:
   Kompakt launcher screen hidden (`inkpalm-defaults.sh`, defaults v3). v4 adds a Doze exemption for InkPalm+.
   v5 removes the NFC app (the GSI declares NFC, but the device has no NFC chip, so the app failed to start
   every ~15 s) and keeps logs across reboots (16 x 1 MB in `/data/misc/logd`) so a freeze leaves a trace.
+  v6 stops LineageOS swapping the volume keys when the screen rotates, so they turn pages the same way in
+  every orientation.
 - **Always-on display redraw:** the bridge's standby request can force a redraw (`redraw=1`).
 - **Radio toggles:** the bridge's `radio.req` (`wifi`, `bt`, `airplane` = 0/1) switches Wi-Fi, Bluetooth and
   airplane mode for InkPalm+'s side panel (apps can no longer do this themselves).
