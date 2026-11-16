@@ -24,6 +24,7 @@ fstab mounts all five slot-B partitions without avb, so vbmeta is not touched.
 5. `fastboot reboot`  — first boot can take several minutes on e-ink with no feedback.
 
 ## Revert to stock
+Needs your own stock backup, made before flashing: [BACKUP-STOCK.md](BACKUP-STOCK.md).
 Same steps with `~/InkPalm-Backup/partitions-full/super.img` in step 3, then `-w`, reboot,
 restore files from `~/InkPalm-Backup` (see its README). `boot_b`, `vbmeta_b`, `dtbo_b` were
 never changed, but their backups are in the same folder if ever needed.

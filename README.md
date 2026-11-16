@@ -140,6 +140,8 @@ This repo ships no Moaan, Rockchip, Google or KompaktOS binaries, on purpose. Yo
    (needs a booted test GSI with `adb root`, because Moaan's loader blocks reads past 32 MiB) and
    `tools/backup_super_chunked.sh`. You need at least `super`, `boot_b`, `vbmeta_b` and `dtbo_b`, with checksums.
    `tools/mtpdump.c` copies `/sdcard/Android/data` over MTP. **Without this backup you cannot go back.**
+   Step by step, with reference checksums for stock V09: **[docs/BACKUP-STOCK.md](docs/BACKUP-STOCK.md)**.
+   Moaan's firmware is not hosted here (it is theirs, and part of each backup is device-specific).
 3. **The stock Android 11 libraries the display needs**, taken from your own backup's system and ART apex:
    `libskia.so`, `libdng_sdk.so`, `libft2.so`, `libandroidicu.so`, `libicuuc.so`, `libicui18n.so`.
    `build-layer/extract-blobs.sh` pulls them out of your `super.img` backup. They are Moaan/Google code and are
@@ -156,7 +158,7 @@ This repo ships no Moaan, Rockchip, Google or KompaktOS binaries, on purpose. Yo
 
 ## Build and flash, step by step
 
-1. Back up everything (item 2 above). Check the checksums.
+1. Back up everything (item 2 above, [docs/BACKUP-STOCK.md](docs/BACKUP-STOCK.md)). Check the checksums, and keep two copies.
 2. Prepare the libraries (item 3) in one folder, plus `gsi/vendor-fix/fts_ts.idc`.
 3. Bake the fixes into the system image:
    `gsi/vendor-fix/bake.sh <kompaktos-system.img> <baked.img> <libdir> gsi/vendor-fix/fts_ts.idc`

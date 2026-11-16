@@ -1,5 +1,7 @@
 # Getting back to stock Moaan firmware
 
+Everything here restores **your own backup** ([BACKUP-STOCK.md](BACKUP-STOCK.md)); none is hosted in this repo.
+
 Stock: `MAS_EPD305_L81B804_T44_V09`, Android 11, **slot B** (active). Slot A holds an older
 stock build (Jan 2024). Bootloader unlocked (fastbootd reports `unlocked: yes`).
 
