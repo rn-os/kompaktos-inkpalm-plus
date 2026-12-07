@@ -149,9 +149,18 @@ This repo ships no Moaan, Rockchip, Google or KompaktOS binaries, on purpose. Yo
 4. **The KompaktOS 1.2 Global Vanilla system image**: `KompaktOS-1.2-Global-Vanilla.zip` (holds `system.img` and `product.img`)
    from the [KompaktOS v1.2 release](https://github.com/gezimos/KompaktOS/releases/tag/v1.2) ([KompaktOS](https://github.com/gezimos/KompaktOS),
    which builds on MisterZtr's LineageOS GSI, see Credits). Use the EXT4 variant (EROFS needs kernel 5.4).
-5. **A Mac or Linux computer** with `adb` and `fastboot` (platform-tools), Python 3, clang and `lld` for the stub,
-   and e2fsprogs (`e2fsck`, `resize2fs`, `debugfs`; `bake.sh` expects Homebrew's path on macOS and may need a path change on Linux).
-   `build_super.py` is plain Python (no `lpmake` needed).
+5. **A Mac or Linux computer** with:
+   - `adb` and `fastboot` (platform-tools), Python 3, and clang + `lld` for the stub.
+   - e2fsprogs (`e2fsck`, `resize2fs`, `debugfs`). `bake.sh` finds them itself (Homebrew on macOS,
+     the system's on Linux); otherwise set `E2=<folder>`.
+   - Android SDK build-tools 36 and an `android.jar`, for the power-wake overlay. Found via `$ANDROID_HOME`
+     or the default SDK folder; otherwise set `BT=<build-tools folder>` and `AJ=<android.jar>`.
+     On Linux, use Google's build-tools: the distro's `zipalign` is too old (no `-P`).
+   - A signing keystore at `keys/inkpalm.jks` (not in the repo; or set `KS=<file>`). To make one, from the repo folder:
+     ```bash
+     mkdir -p keys && keytool -genkeypair -keystore keys/inkpalm.jks -storepass android -keypass android -alias inkpalm -keyalg RSA -keysize 2048 -validity 10000 -dname CN=inkpalm
+     ```
+   - Nothing else: `build_super.py` is plain Python (no `lpmake` needed).
 6. **The InkPalm+ app** (via Obtainium, from [its repo](https://github.com/rn-os/inkpalm-plus)), for the e-ink and light controls.
    Version 1.1.0 or later.
 7. Optional: your own PNGs for the sleep and power-off screens. Moaan's pictures are not included.

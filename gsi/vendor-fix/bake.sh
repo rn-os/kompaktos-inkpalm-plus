@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # Bake the InkPalm vendor fixes into a TrebleDroid/LineageOS GSI system image (raw ext4).
 #   usage: gsi/vendor-fix/bake.sh <in.img> <out.img> <libdir> [idc_file]
 # - copies <in.img> to <out.img> and grows it by 64 MiB
@@ -12,13 +12,21 @@
 #   restarts the display stack.
 set -eu
 IN=$1; OUT=$2; LIBS=$3; IDC=${4:-}
-E2=/opt/homebrew/opt/e2fsprogs/sbin
-HERE=${0:A:h}
+# e2fsprogs: $E2 if set, else Homebrew (macOS), else PATH / sbin (Linux).
+if [ -z "${E2:-}" ]; then
+  for d in /opt/homebrew/opt/e2fsprogs/sbin /usr/local/opt/e2fsprogs/sbin \
+           "$(dirname "$(command -v debugfs 2>/dev/null || echo /x/x)")" /usr/sbin /sbin; do
+    [ -x "$d/debugfs" ] && [ -x "$d/resize2fs" ] && { E2=$d; break; }
+  done
+fi
+[ -n "${E2:-}" ] || { echo "e2fsprogs (debugfs, resize2fs, e2fsck) not found; set E2=<dir>"; exit 1; }
+HERE=$(cd "$(dirname "$0")" && pwd -P)
+fsize() { stat -c %s "$1" 2>/dev/null || stat -f %z "$1"; }   # GNU stat, then BSD stat
 WORK=$(mktemp -d)
 
 cp "$IN" "$OUT"
 $E2/e2fsck -fy "$OUT" >/dev/null 2>&1 || true
-size=$(stat -f %z "$OUT")
+size=$(fsize "$OUT")
 GROW_MB=${GROW_MB:-64}   # GROW_MB=0 when the image must stay small (e.g. a custom super)
 [ "$GROW_MB" -gt 0 ] && $E2/resize2fs "$OUT" $(( (size + GROW_MB*1024*1024) / 1024 ))K >/dev/null
 
@@ -35,7 +43,7 @@ D "set_inode_field /system/phh/inkpalm/lib64 mode 040755"
 label /system/phh/inkpalm/lib64 u:object_r:vendor_file:s0
 mkdir $WORK/libs; cp "$LIBS"/*.so $WORK/libs/
 for f in $WORK/libs/*.so; do
-  n=${f:t}; p=/system/phh/inkpalm/lib64/$n
+  n=${f##*/}; p=/system/phh/inkpalm/lib64/$n
   D "write $f $p"; owner $p
   D "set_inode_field $p mode 0100644"
   label $p u:object_r:vendor_file:s0
@@ -96,4 +104,4 @@ label $p u:object_r:system_file:s0
 
 $E2/e2fsck -fn "$OUT" >/dev/null 2>&1 && echo "fsck clean" || { echo "fsck reported problems"; exit 1; }
 rm -rf $WORK
-echo "baked: $OUT ($(stat -f %z "$OUT") bytes)"
+echo "baked: $OUT ($(fsize "$OUT") bytes)"
