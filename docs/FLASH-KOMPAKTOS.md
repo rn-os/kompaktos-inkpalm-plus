@@ -15,6 +15,10 @@ fstab mounts all five slot-B partitions without avb, so vbmeta is not touched.
 - `userdata` + `metadata` (all apps/data, including the DSU test system). Files were backed up
   to `~/InkPalm-Backup` (sdcard, Android/data, APKs, app exports, screenshots).
 
+## Before you start
+- Recommended: add the adb safety net to the baked image and test it in a DSU, so the phone stays
+  reachable over adb if the display is blank after the wipe: [ADB-SAFETY-NET.md](ADB-SAFETY-NET.md).
+
 ## Steps (direct USB-C cable, not the hub)
 1. `adb reboot fastboot`  → fastbootd (userspace; reports `unlocked: yes`)
 2. Check: `fastboot getvar is-userspace` = yes, `fastboot getvar current-slot` = b

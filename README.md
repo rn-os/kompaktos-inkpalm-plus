@@ -163,6 +163,8 @@ This repo ships no Moaan, Rockchip, Google or KompaktOS binaries, on purpose. Yo
 3. Bake the fixes into the system image:
    `gsi/vendor-fix/bake.sh <kompaktos-system.img> <baked.img> <libdir> gsi/vendor-fix/fts_ts.idc`
    (set `GROW_MB=0` if the image must keep its size, and `BOOTANIM=` for a rescaled boot animation; see the script header).
+   Recommended: then add the adb safety net, so the phone stays reachable over adb after the wipe even if the display
+   is blank ([docs/ADB-SAFETY-NET.md](docs/ADB-SAFETY-NET.md)): `tools/add_adb_safety_net.sh <baked.img>`
 4. Build a `super` image from your own stock super backup: `tools/build_super.py <stock_super.img> <baked.img> <out_super.img>`.
 5. Flash it as described in **[docs/FLASH-KOMPAKTOS.md](docs/FLASH-KOMPAKTOS.md)**. This **erases `super`, `userdata` and `metadata`**.
 6. First boot takes several minutes with no feedback on e-ink. Install InkPalm+ (1.1.0 or later), grant its permissions, enable its accessibility service.
